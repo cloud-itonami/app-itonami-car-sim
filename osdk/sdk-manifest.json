@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-car-sim-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCarSim",
+  "ontologySha256": "3efcd8c1ed4b66adb0781875be5945c35801cc58be52fd989a530fd62353bd37",
+  "ontologyMetadataSha256": "ee09762f5b952253ff9b383441b0b7c4642e3bb0a699dc7258bcee57ca88c6be",
+  "sdkTreeSha256": "2bc53ca8cdc5345043c106af273c17e0312365ab3b6456ca55550df1372733ed",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "1a87ceabd2e2772871832426fea5d3767cf14b06c63671a24ad3b00dfe2b33ce"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "1efe7a4778c75f7d4ea19dcb9f864a9d4efd7a69597158a3ae6fe1987d188bec"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "aaf4376ef99b433680e24844eab7e4ed3ec29664b7c7a3ebaff4fd2dc50185de"
+    },
+    {
+      "path": "sdk/ontology/actions/activateGarageDayNight.ts",
+      "sha256": "6abbde31ce27d4fa3c570c74de9f706210db287b1da1ef4b36f1adced5e37376"
+    },
+    {
+      "path": "sdk/ontology/actions/composeNewScene.ts",
+      "sha256": "c757524b23690f3356a8736b249b23ec92ba509e8e4afd789fa17d82fa351479"
+    },
+    {
+      "path": "sdk/ontology/actions/registerVehicleAssembly.ts",
+      "sha256": "cd2fd5d0cad783ea1fd941d70a70fa8dcd1b94c325ba5cdfd36d8e580e8976c2"
+    },
+    {
+      "path": "sdk/ontology/actions/toggleGroundElevation.ts",
+      "sha256": "ef829333cec1567ce1eafffc964aace2a38871004997245756fbf4c7f4ca8c19"
+    },
+    {
+      "path": "sdk/ontology/actions/updateBeamParameters.ts",
+      "sha256": "942ef7fcf7846cc97208df2c97faf093d432ac427058ac441f404caceb0bc792"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "82084bdc82abbacd40628ef002977a89e5dcfcff3fc04fc7679744e626b02b2c"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "401bf5998762b9e76eadb0679d9979561ff126408bda2ca3a16cd1f44fb697f6"
+    },
+    {
+      "path": "sdk/ontology/objects/BeamConnection.ts",
+      "sha256": "8c82b69a78130de98c62a528e66945c2d8b8470b15b589cf115abd5d1285bc97"
+    },
+    {
+      "path": "sdk/ontology/objects/GarageConfig.ts",
+      "sha256": "057cfd776678fccc33387de51993d2bbfc3d67122e9ee925d35a9199be492a55"
+    },
+    {
+      "path": "sdk/ontology/objects/GroundMap.ts",
+      "sha256": "c893a75bbedf0f32e3d2c947e6f902932ad3169b48b983bd37de6fd2012c0c4e"
+    },
+    {
+      "path": "sdk/ontology/objects/MassNode.ts",
+      "sha256": "e530ed6f90c8bbc4e6b16e16fab48fd9bdf9df1da5c7c6ddcb90ce2e1e1c60a3"
+    },
+    {
+      "path": "sdk/ontology/objects/SceneComposition.ts",
+      "sha256": "629ea2c926513bfa71dd9ec89ca184bdd0fd9c7b16016296a7ad513cb38aa00b"
+    },
+    {
+      "path": "sdk/ontology/objects/VehicleAssembly.ts",
+      "sha256": "25541122164c33397f586a5a954d0af25903ea1b83e2392c8cc409bce73baba5"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
