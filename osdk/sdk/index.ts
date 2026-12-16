@@ -13,8 +13,10 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   BeamConnection,
   GarageConfig,
+  RepositoryAnchor,
   GroundMap,
   MassNode,
+  SekaiShushuDomain,
   SceneComposition,
   VehicleAssembly,
 } from './ontology/objects.js';

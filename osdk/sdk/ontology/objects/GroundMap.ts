@@ -17,24 +17,34 @@ import type {
 
 export namespace GroundMap {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'elevationOffsetMeters'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hasElevationData'
-    | 'lastUpdated'
-    | 'mapName'
+    | 'isElevationToggled'
+    | 'lastModifiedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'surfaceFriction'
-    | 'terrainComplexity'
+    | 'terrainName'
+    | 'tileResolution'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentScene: $SingleLinkAccessor<SceneComposition>;
+    readonly parentSceneComposition: $SingleLinkAccessor<SceneComposition>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,6 +57,12 @@ export namespace GroundMap {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ElevationOffsetMeters'
+     */
+    readonly elevationOffsetMeters: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -68,21 +84,27 @@ export namespace GroundMap {
     /**
      *   property status: active
      *
-     *   display name: 'HasElevationData'
+     *   display name: 'IsElevationToggled'
      */
-    readonly hasElevationData: $PropType['boolean'] | undefined;
+    readonly isElevationToggled: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'LastModifiedAt'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MapName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly mapName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +114,15 @@ export namespace GroundMap {
     /**
      *   property status: active
      *
-     *   display name: 'TerrainComplexity'
+     *   display name: 'TerrainName'
      */
-    readonly terrainComplexity: $PropType['integer'] | undefined;
+    readonly terrainName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TileResolution'
+     */
+    readonly tileResolution: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +165,7 @@ export interface GroundMap extends $ObjectTypeDefinition {
     strictProps: GroundMap.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GroundMap';
-    description: 'A terrain or ground surface definition for the simulation environment, including collision geometry and surface properties.';
+    description: 'Terrain configuration defining ground elevation, surface properties, and collision geometry.';
     displayName: 'Ground Map';
     icon: {
       type: 'blueprint';
@@ -146,18 +174,24 @@ export interface GroundMap extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentScene: $ObjectMetadata.Link<SceneComposition, false>;
+      parentSceneComposition: $ObjectMetadata.Link<SceneComposition, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,6 +204,12 @@ export interface GroundMap extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ElevationOffsetMeters'
+       */
+      elevationOffsetMeters: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,21 +231,27 @@ export interface GroundMap extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HasElevationData'
+       *   display name: 'IsElevationToggled'
        */
-      hasElevationData: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isElevationToggled: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'LastModifiedAt'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MapName'
+       *   display name: 'OntologyVerificationState'
        */
-      mapName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +261,15 @@ export interface GroundMap extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TerrainComplexity'
+       *   display name: 'TerrainName'
        */
-      terrainComplexity: $PropertyDef<'integer', 'nullable', 'single'>;
+      terrainName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TileResolution'
+       */
+      tileResolution: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

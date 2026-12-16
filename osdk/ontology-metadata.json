@@ -2,8 +2,8 @@
   "actionTypes": {
     "activate-garage-day-night": {
       "apiName": "activate-garage-day-night",
-      "description": "Enable or disable the day-night cycle on a garage configuration for dynamic lighting changes.",
-      "displayName": "Activate Garage Day-Night Cycle",
+      "description": "Toggles the garage lighting mode between day and night and marks it as active.",
+      "displayName": "Activate Garage Day/Night",
       "operations": [
         {
           "objectTypeApiName": "GarageConfig",
@@ -11,13 +11,31 @@
         }
       ],
       "parameters": {
+        "activatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ActivatedAt",
+          "required": false,
+          "typeClasses": []
+        },
         "ambientLightIntensity": {
           "dataType": {
             "type": "double"
           },
           "description": "",
           "displayName": "AmbientLightIntensity",
-          "required": true,
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -118,12 +136,39 @@
             }
           }
         },
-        "hasDayNightCycle": {
+        "isActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "HasDayNightCycle",
+          "displayName": "IsActive",
+          "required": false,
+          "typeClasses": []
+        },
+        "lightingMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "LightingMode",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -160,7 +205,7 @@
     },
     "compose-new-scene": {
       "apiName": "compose-new-scene",
-      "description": "Create a new scene composition by selecting and linking vehicles, ground maps, and garage configurations.",
+      "description": "Creates a new scene composition linking vehicles, garage, and ground map into a runnable simulation.",
       "displayName": "Compose New Scene",
       "operations": [
         {
@@ -169,13 +214,22 @@
         }
       ],
       "parameters": {
-        "activeVehicleCount": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ActiveVehicleCount",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "composedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ComposedAt",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -185,15 +239,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "createdTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedTimestamp",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -276,22 +321,31 @@
             }
           }
         },
-        "isPortable": {
+        "isRunning": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsPortable",
+          "displayName": "IsRunning",
           "required": false,
           "typeClasses": []
         },
-        "physicsTickRateHz": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "PhysicsTickRateHz",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "sceneName": {
@@ -300,6 +354,15 @@
           },
           "description": "",
           "displayName": "SceneName",
+          "required": true,
+          "typeClasses": []
+        },
+        "simulationTickRateHz": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "SimulationTickRateHz",
           "required": true,
           "typeClasses": []
         },
@@ -320,6 +383,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "vehicleCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "VehicleCount",
+          "required": true,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.compose-new-scene",
@@ -327,7 +399,7 @@
     },
     "register-vehicle-assembly": {
       "apiName": "register-vehicle-assembly",
-      "description": "Register a new soft-body vehicle assembly definition into the ontology, specifying mass node count, beam count, and powertrain configuration.",
+      "description": "Registers a new soft-body vehicle assembly with mass node count, beam count, and powertrain parameters.",
       "displayName": "Register Vehicle Assembly",
       "operations": [
         {
@@ -336,6 +408,15 @@
         }
       ],
       "parameters": {
+        "assemblyName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AssemblyName",
+          "required": true,
+          "typeClasses": []
+        },
         "beamCount": {
           "dataType": {
             "type": "integer"
@@ -343,6 +424,15 @@
           "description": "",
           "displayName": "BeamCount",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -361,6 +451,15 @@
           "description": "",
           "displayName": "EgressPermitted",
           "required": true,
+          "typeClasses": []
+        },
+        "enginePowerKw": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "EnginePowerKw",
+          "required": false,
           "typeClasses": []
         },
         "entityId": {
@@ -434,24 +533,6 @@
             }
           }
         },
-        "hasPowertrain": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "HasPowertrain",
-          "required": false,
-          "typeClasses": []
-        },
-        "lastModified": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastModified",
-          "required": false,
-          "typeClasses": []
-        },
         "massNodeCount": {
           "dataType": {
             "type": "integer"
@@ -459,6 +540,33 @@
           "description": "",
           "displayName": "MassNodeCount",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "topSpeedKph": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "TopSpeedKph",
+          "required": false,
           "typeClasses": []
         },
         "totalMassKg": {
@@ -487,15 +595,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "vehicleName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "VehicleName",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.register-vehicle-assembly",
@@ -503,7 +602,7 @@
     },
     "toggle-ground-elevation": {
       "apiName": "toggle-ground-elevation",
-      "description": "Enable or disable elevation data on a ground map to switch between flat and terrain-based simulation.",
+      "description": "Toggles the ground elevation offset on or off for the terrain map.",
       "displayName": "Toggle Ground Elevation",
       "operations": [
         {
@@ -512,6 +611,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -527,6 +635,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "elevationOffsetMeters": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ElevationOffsetMeters",
           "required": true,
           "typeClasses": []
         },
@@ -601,31 +718,40 @@
             }
           }
         },
-        "hasElevationData": {
+        "isElevationToggled": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "HasElevationData",
+          "displayName": "IsElevationToggled",
           "required": false,
           "typeClasses": []
         },
-        "lastUpdated": {
+        "lastModifiedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastUpdated",
+          "displayName": "LastModifiedAt",
           "required": false,
           "typeClasses": []
         },
-        "mapName": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MapName",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "surfaceFriction": {
@@ -637,13 +763,22 @@
           "required": true,
           "typeClasses": []
         },
-        "terrainComplexity": {
+        "terrainName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TerrainName",
+          "required": true,
+          "typeClasses": []
+        },
+        "tileResolution": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "TerrainComplexity",
-          "required": true,
+          "displayName": "TileResolution",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -670,7 +805,7 @@
     },
     "update-beam-parameters": {
       "apiName": "update-beam-parameters",
-      "description": "Modify stiffness, damping, or rest length parameters on an existing beam connection for physics tuning.",
+      "description": "Updates stiffness, damping ratio, and max force on an existing beam connection.",
       "displayName": "Update Beam Parameters",
       "operations": [
         {
@@ -679,13 +814,22 @@
         }
       ],
       "parameters": {
-        "beamIndex": {
+        "beamLabel": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "BeamIndex",
+          "displayName": "BeamLabel",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -703,7 +847,7 @@
           },
           "description": "",
           "displayName": "DampingRatio",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -786,30 +930,48 @@
             }
           }
         },
-        "isStructural": {
+        "isBreakable": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsStructural",
+          "displayName": "IsBreakable",
           "required": false,
           "typeClasses": []
         },
-        "restLengthMm": {
+        "maxForceN": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "RestLengthMm",
-          "required": true,
+          "displayName": "MaxForceN",
+          "required": false,
           "typeClasses": []
         },
-        "stiffnessNperMm": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "stiffnessNmPerM": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "StiffnessNperMm",
+          "displayName": "StiffnessNmPerM",
           "required": true,
           "typeClasses": []
         },
@@ -838,117 +1000,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-car-sim under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "BeamConnection": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -957,12 +1111,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentVehicle",
+          "apiName": "connectedMassNode",
           "cardinality": "ONE",
-          "displayName": "parentVehicle",
+          "displayName": "connectedMassNode",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.VehicleAssembly.vehicle-contains-beam.BeamConnection",
-          "objectTypeApiName": "VehicleAssembly",
+          "linkTypeRid": "ri.MassNode.mass-node-connected-by-beam.BeamConnection",
+          "objectTypeApiName": "MassNode",
           "status": "ACTIVE"
         }
       ],
@@ -970,7 +1124,7 @@
         "aliases": [],
         "apiName": "BeamConnection",
         "datasources": [],
-        "description": "A structural beam linking two mass nodes, defining stiffness, damping, and rest length for the soft-body solver.",
+        "description": "A structural beam linking two mass nodes, defining stiffness and damping properties.",
         "displayName": "Beam Connection",
         "icon": {
           "color": "#2D72D2",
@@ -980,12 +1134,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "beamIndex": {
+          "beamLabel": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "BeamIndex",
-            "rid": "ri.BeamConnection.beamIndex",
+            "displayName": "BeamLabel",
+            "rid": "ri.BeamConnection.beamLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BeamConnection.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1064,36 +1230,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isStructural": {
+          "isBreakable": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsStructural",
-            "rid": "ri.BeamConnection.isStructural",
+            "displayName": "IsBreakable",
+            "rid": "ri.BeamConnection.isBreakable",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "restLengthMm": {
+          "maxForceN": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "RestLengthMm",
-            "rid": "ri.BeamConnection.restLengthMm",
+            "displayName": "MaxForceN",
+            "rid": "ri.BeamConnection.maxForceN",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "stiffnessNperMm": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BeamConnection.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BeamConnection.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "stiffnessNmPerM": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "StiffnessNperMm",
-            "rid": "ri.BeamConnection.stiffnessNperMm",
+            "displayName": "StiffnessNmPerM",
+            "rid": "ri.BeamConnection.stiffnessNmPerM",
             "status": {
               "type": "active"
             },
@@ -1134,7 +1324,7 @@
     "GarageConfig": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1143,20 +1333,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentScene",
+          "apiName": "parentSceneComposition",
           "cardinality": "ONE",
-          "displayName": "parentScene",
+          "displayName": "parentSceneComposition",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SceneComposition.scene-references-garage.GarageConfig",
+          "linkTypeRid": "ri.SceneComposition.scene-uses-garage.GarageConfig",
           "objectTypeApiName": "SceneComposition",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "availableVehicles",
-          "cardinality": "MANY",
-          "displayName": "availableVehicles",
-          "linkTypeRid": "ri.GarageConfig.garage-defines-vehicle-set.VehicleAssembly",
-          "objectTypeApiName": "VehicleAssembly",
           "status": "ACTIVE"
         }
       ],
@@ -1164,7 +1346,7 @@
         "aliases": [],
         "apiName": "GarageConfig",
         "datasources": [],
-        "description": "A garage scene configuration defining vehicle spawn points, environment lighting, and available vehicle set, ported from kami-vehicle-scene.",
+        "description": "EDN-based garage configuration defining day/night lighting, vehicle spawn points, and garage layout.",
         "displayName": "Garage Configuration",
         "icon": {
           "color": "#2D72D2",
@@ -1174,12 +1356,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "activatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ActivatedAt",
+            "rid": "ri.GarageConfig.activatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "ambientLightIntensity": {
             "dataType": {
               "type": "double"
             },
             "displayName": "AmbientLightIntensity",
             "rid": "ri.GarageConfig.ambientLightIntensity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GarageConfig.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1258,12 +1464,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hasDayNightCycle": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "HasDayNightCycle",
-            "rid": "ri.GarageConfig.hasDayNightCycle",
+            "displayName": "IsActive",
+            "rid": "ri.GarageConfig.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lightingMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "LightingMode",
+            "rid": "ri.GarageConfig.lightingMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GarageConfig.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GarageConfig.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1316,7 +1558,7 @@
     "GroundMap": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1325,11 +1567,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentScene",
+          "apiName": "parentSceneComposition",
           "cardinality": "ONE",
-          "displayName": "parentScene",
+          "displayName": "parentSceneComposition",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SceneComposition.scene-references-ground-map.GroundMap",
+          "linkTypeRid": "ri.SceneComposition.scene-uses-ground-map.GroundMap",
           "objectTypeApiName": "SceneComposition",
           "status": "ACTIVE"
         }
@@ -1338,7 +1580,7 @@
         "aliases": [],
         "apiName": "GroundMap",
         "datasources": [],
-        "description": "A terrain or ground surface definition for the simulation environment, including collision geometry and surface properties.",
+        "description": "Terrain configuration defining ground elevation, surface properties, and collision geometry.",
         "displayName": "Ground Map",
         "icon": {
           "color": "#2D72D2",
@@ -1348,6 +1590,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GroundMap.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1366,6 +1620,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.GroundMap.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "elevationOffsetMeters": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ElevationOffsetMeters",
+            "rid": "ri.GroundMap.elevationOffsetMeters",
             "status": {
               "type": "active"
             },
@@ -1408,36 +1674,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hasElevationData": {
+          "isElevationToggled": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "HasElevationData",
-            "rid": "ri.GroundMap.hasElevationData",
+            "displayName": "IsElevationToggled",
+            "rid": "ri.GroundMap.isElevationToggled",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastUpdated": {
+          "lastModifiedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastUpdated",
-            "rid": "ri.GroundMap.lastUpdated",
+            "displayName": "LastModifiedAt",
+            "rid": "ri.GroundMap.lastModifiedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "mapName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MapName",
-            "rid": "ri.GroundMap.mapName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GroundMap.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GroundMap.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1456,12 +1734,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "terrainComplexity": {
+          "terrainName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TerrainName",
+            "rid": "ri.GroundMap.terrainName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "tileResolution": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "TerrainComplexity",
-            "rid": "ri.GroundMap.terrainComplexity",
+            "displayName": "TileResolution",
+            "rid": "ri.GroundMap.tileResolution",
             "status": {
               "type": "active"
             },
@@ -1502,7 +1792,7 @@
     "MassNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1511,12 +1801,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentVehicle",
+          "apiName": "parentVehicleAssembly",
           "cardinality": "ONE",
-          "displayName": "parentVehicle",
+          "displayName": "parentVehicleAssembly",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.VehicleAssembly.vehicle-contains-mass-node.MassNode",
           "objectTypeApiName": "VehicleAssembly",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "beamConnections",
+          "cardinality": "MANY",
+          "displayName": "beamConnections",
+          "linkTypeRid": "ri.MassNode.mass-node-connected-by-beam.BeamConnection",
+          "objectTypeApiName": "BeamConnection",
           "status": "ACTIVE"
         }
       ],
@@ -1524,7 +1822,7 @@
         "aliases": [],
         "apiName": "MassNode",
         "datasources": [],
-        "description": "A single point mass within the soft-body vehicle structure, representing a physical component or subassembly.",
+        "description": "A single point mass within a soft-body vehicle, representing a structural or body component.",
         "displayName": "Mass Node",
         "icon": {
           "color": "#2D72D2",
@@ -1534,6 +1832,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MassNode.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1594,12 +1904,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isTireNode": {
+          "isWheel": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsTireNode",
-            "rid": "ri.MassNode.isTireNode",
+            "displayName": "IsWheel",
+            "rid": "ri.MassNode.isWheel",
             "status": {
               "type": "active"
             },
@@ -1618,48 +1928,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "nodeIndex": {
+          "nodeName": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "NodeIndex",
-            "rid": "ri.MassNode.nodeIndex",
+            "displayName": "NodeName",
+            "rid": "ri.MassNode.nodeName",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "positionX": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "PositionX",
-            "rid": "ri.MassNode.positionX",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MassNode.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "positionY": {
+          "radiusMeters": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "PositionY",
-            "rid": "ri.MassNode.positionY",
+            "displayName": "RadiusMeters",
+            "rid": "ri.MassNode.radiusMeters",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "positionZ": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MassNode.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "tireFrictionCoefficient": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "PositionZ",
-            "rid": "ri.MassNode.positionZ",
+            "displayName": "TireFrictionCoefficient",
+            "rid": "ri.MassNode.tireFrictionCoefficient",
             "status": {
               "type": "active"
             },
@@ -1700,7 +2022,7 @@
     "SceneComposition": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1709,18 +2031,26 @@
       },
       "linkTypes": [
         {
-          "apiName": "garages",
+          "apiName": "includedVehicles",
           "cardinality": "MANY",
-          "displayName": "garages",
-          "linkTypeRid": "ri.SceneComposition.scene-references-garage.GarageConfig",
+          "displayName": "includedVehicles",
+          "linkTypeRid": "ri.SceneComposition.scene-includes-vehicle.VehicleAssembly",
+          "objectTypeApiName": "VehicleAssembly",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "usedGarages",
+          "cardinality": "MANY",
+          "displayName": "usedGarages",
+          "linkTypeRid": "ri.SceneComposition.scene-uses-garage.GarageConfig",
           "objectTypeApiName": "GarageConfig",
           "status": "ACTIVE"
         },
         {
-          "apiName": "groundMaps",
+          "apiName": "usedGroundMaps",
           "cardinality": "MANY",
-          "displayName": "groundMaps",
-          "linkTypeRid": "ri.SceneComposition.scene-references-ground-map.GroundMap",
+          "displayName": "usedGroundMaps",
+          "linkTypeRid": "ri.SceneComposition.scene-uses-ground-map.GroundMap",
           "objectTypeApiName": "GroundMap",
           "status": "ACTIVE"
         }
@@ -1729,7 +2059,7 @@
         "aliases": [],
         "apiName": "SceneComposition",
         "datasources": [],
-        "description": "A top-level scene assembly that composes vehicles, ground maps, and garage configurations into a runnable simulation.",
+        "description": "A composed scene linking vehicles, garage, and ground into a runnable simulation state.",
         "displayName": "Scene Composition",
         "icon": {
           "color": "#2D72D2",
@@ -1739,12 +2069,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "activeVehicleCount": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ActiveVehicleCount",
-            "rid": "ri.SceneComposition.activeVehicleCount",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SceneComposition.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "composedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ComposedAt",
+            "rid": "ri.SceneComposition.composedAt",
             "status": {
               "type": "active"
             },
@@ -1757,18 +2099,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.SceneComposition.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "createdTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedTimestamp",
-            "rid": "ri.SceneComposition.createdTimestamp",
             "status": {
               "type": "active"
             },
@@ -1823,24 +2153,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPortable": {
+          "isRunning": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPortable",
-            "rid": "ri.SceneComposition.isPortable",
+            "displayName": "IsRunning",
+            "rid": "ri.SceneComposition.isRunning",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "physicsTickRateHz": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "PhysicsTickRateHz",
-            "rid": "ri.SceneComposition.physicsTickRateHz",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SceneComposition.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SceneComposition.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1853,6 +2195,18 @@
             },
             "displayName": "SceneName",
             "rid": "ri.SceneComposition.sceneName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "simulationTickRateHz": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "SimulationTickRateHz",
+            "rid": "ri.SceneComposition.simulationTickRateHz",
             "status": {
               "type": "active"
             },
@@ -1882,6 +2236,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "vehicleCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "VehicleCount",
+            "rid": "ri.SceneComposition.vehicleCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.SceneComposition",
@@ -1893,7 +2259,7 @@
     "VehicleAssembly": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1910,20 +2276,30 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "beams",
-          "cardinality": "MANY",
-          "displayName": "beams",
-          "linkTypeRid": "ri.VehicleAssembly.vehicle-contains-beam.BeamConnection",
-          "objectTypeApiName": "BeamConnection",
+          "apiName": "parentSceneComposition",
+          "cardinality": "ONE",
+          "displayName": "parentSceneComposition",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SceneComposition.scene-includes-vehicle.VehicleAssembly",
+          "objectTypeApiName": "SceneComposition",
           "status": "ACTIVE"
         },
         {
-          "apiName": "definingGarage",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "definingGarage",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.GarageConfig.garage-defines-vehicle-set.VehicleAssembly",
-          "objectTypeApiName": "GarageConfig",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.car-sim-soft-body-vehicle-to-repository-anchor.VehicleAssembly",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.car-sim-soft-body-vehicle-to-canonical-parent.VehicleAssembly",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1931,7 +2307,7 @@
         "aliases": [],
         "apiName": "VehicleAssembly",
         "datasources": [],
-        "description": "A soft-body vehicle definition containing mass nodes, beams, and powertrain configuration, ported from kami-vehicle.",
+        "description": "A complete soft-body vehicle definition containing mass nodes, beams, and powertrain parameters, ported from kami-vehicle.",
         "displayName": "Vehicle Assembly",
         "icon": {
           "color": "#2D72D2",
@@ -1941,12 +2317,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "assemblyName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AssemblyName",
+            "rid": "ri.VehicleAssembly.assemblyName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "beamCount": {
             "dataType": {
               "type": "integer"
             },
             "displayName": "BeamCount",
             "rid": "ri.VehicleAssembly.beamCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.VehicleAssembly.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1971,6 +2371,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.VehicleAssembly.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "enginePowerKw": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "EnginePowerKw",
+            "rid": "ri.VehicleAssembly.enginePowerKw",
             "status": {
               "type": "active"
             },
@@ -2013,36 +2425,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hasPowertrain": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "HasPowertrain",
-            "rid": "ri.VehicleAssembly.hasPowertrain",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastModified": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastModified",
-            "rid": "ri.VehicleAssembly.lastModified",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "massNodeCount": {
             "dataType": {
               "type": "integer"
             },
             "displayName": "MassNodeCount",
             "rid": "ri.VehicleAssembly.massNodeCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.VehicleAssembly.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.VehicleAssembly.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "topSpeedKph": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "TopSpeedKph",
+            "rid": "ri.VehicleAssembly.topSpeedKph",
             "status": {
               "type": "active"
             },
@@ -2084,18 +2508,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "vehicleName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "VehicleName",
-            "rid": "ri.VehicleAssembly.vehicleName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.VehicleAssembly",
@@ -2103,54 +2515,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "carSimSoftBodyVehicleGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "carSimSoftBodyVehicleGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.car-sim-soft-body-vehicle-to-repository-anchor.VehicleAssembly",
+          "objectTypeApiName": "VehicleAssembly",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "carSimSoftBodyVehicleDomainItems",
+          "cardinality": "MANY",
+          "displayName": "carSimSoftBodyVehicleDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.car-sim-soft-body-vehicle-to-canonical-parent.VehicleAssembly",
+          "objectTypeApiName": "VehicleAssembly",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiCarSim",
-    "description": "Ontology for the soft-body vehicle simulation domain layer covering vehicle assemblies, mass nodes, beams, garage configurations, ground maps, and scene compositions.",
-    "displayName": "Kami Car-Sim Soft-Body Vehicle Domain",
+    "description": "Ontology for the kami-app-car-sim soft-body vehicle simulation domain layer, modelling vehicle assemblies, mass nodes, beam connections, garage configurations, ground maps, and scene compositions.",
+    "displayName": "Car Sim Soft-Body Vehicle Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-car-sim-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

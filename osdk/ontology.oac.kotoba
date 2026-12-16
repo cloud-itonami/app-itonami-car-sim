@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-car-sim")
   (:iri-base "https://itonami.cloud/ns/car-sim-soft-body-vehicle#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :car-sim-soft-body-vehicle/VehicleAssembly
     (:extends [:kotoba/Resource])
-    (:implements [:car-sim-soft-body-vehicle/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :car-sim-soft-body-vehicle/entityId)
-    (:required [:car-sim-soft-body-vehicle/entityId :car-sim-soft-body-vehicle/vehicleName :car-sim-soft-body-vehicle/massNodeCount :car-sim-soft-body-vehicle/beamCount :car-sim-soft-body-vehicle/totalMassKg :car-sim-soft-body-vehicle/hasPowertrain :car-sim-soft-body-vehicle/lastModified])
-    (:invariant "Every VehicleAssembly must have at least one MassNode and one BeamConnection; beamCount must be less than or equal to massNodeCount * (massN")
+    (:required [:car-sim-soft-body-vehicle/entityId :car-sim-soft-body-vehicle/assemblyName :car-sim-soft-body-vehicle/massNodeCount :car-sim-soft-body-vehicle/beamCount :car-sim-soft-body-vehicle/totalMassKg :car-sim-soft-body-vehicle/enginePowerKw :car-sim-soft-body-vehicle/topSpeedKph])
+    (:invariant "Every VehicleAssembly must contain at least one MassNode and every MassNode must be connected by at least one BeamConnection.")
     (:meaning "Domain invariant enforcing structural integrity of vehicle assemblies"))
 
   (class :car-sim-soft-body-vehicle/MassNode
     (:extends [:kotoba/Resource])
-    (:implements [:car-sim-soft-body-vehicle/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :car-sim-soft-body-vehicle/entityId)
-    (:required [:car-sim-soft-body-vehicle/entityId :car-sim-soft-body-vehicle/nodeIndex :car-sim-soft-body-vehicle/massKg :car-sim-soft-body-vehicle/positionX :car-sim-soft-body-vehicle/positionY :car-sim-soft-body-vehicle/positionZ :car-sim-soft-body-vehicle/isTireNode])
-    (:invariant "All MassNodes marked isTireNode must have surfaceFriction defined on their parent GroundMap; tire nodes cannot exist in isolation without a")
-    (:meaning "Domain invariant for tire node physics parameters"))
+    (:required [:car-sim-soft-body-vehicle/entityId :car-sim-soft-body-vehicle/nodeName :car-sim-soft-body-vehicle/massKg :car-sim-soft-body-vehicle/radiusMeters :car-sim-soft-body-vehicle/isWheel :car-sim-soft-body-vehicle/tireFrictionCoefficient])
+    (:invariant "A SceneComposition cannot be marked isRunning=true unless it has at least one linked VehicleAssembly, one GarageConfig, and one GroundMap.")
+    (:meaning "Governance gate ensuring scene readiness before simulation"))
 
   (class :car-sim-soft-body-vehicle/BeamConnection
     (:extends [:kotoba/Resource])
-    (:implements [:car-sim-soft-body-vehicle/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :car-sim-soft-body-vehicle/entityId)
-    (:required [:car-sim-soft-body-vehicle/entityId :car-sim-soft-body-vehicle/beamIndex :car-sim-soft-body-vehicle/restLengthMm :car-sim-soft-body-vehicle/stiffnessNperMm :car-sim-soft-body-vehicle/dampingRatio :car-sim-soft-body-vehicle/isStructural])
-    (:invariant "A SceneComposition must reference at least one GarageConfig and one GroundMap before it can be marked isPortable and executed.")
-    (:meaning "Domain invariant for scene assembly validation"))
+    (:required [:car-sim-soft-body-vehicle/entityId :car-sim-soft-body-vehicle/beamLabel :car-sim-soft-body-vehicle/stiffnessNmPerM :car-sim-soft-body-vehicle/dampingRatio :car-sim-soft-body-vehicle/maxForceN :car-sim-soft-body-vehicle/isBreakable])
+    (:invariant "BeamConnection.stiffnessNmPerM must be positive and dampingRatio must be in the range [0.0, 1.0].")
+    (:meaning "Physical constraint on beam connection parameters"))
 
   (class :car-sim-soft-body-vehicle/GarageConfig
     (:extends [:kotoba/Resource])
-    (:implements [:car-sim-soft-body-vehicle/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :car-sim-soft-body-vehicle/entityId)
-    (:required [:car-sim-soft-body-vehicle/entityId :car-sim-soft-body-vehicle/garageName :car-sim-soft-body-vehicle/spawnPointCount :car-sim-soft-body-vehicle/ambientLightIntensity :car-sim-soft-body-vehicle/hasDayNightCycle])
-    (:invariant "stiffnessNPerMm must be strictly positive; dampingRatio must be in the range [0.0, 1.0]; restLengthMm must be positive.")
-    (:meaning "Domain invariant for beam connection physical properties"))
+    (:required [:car-sim-soft-body-vehicle/entityId :car-sim-soft-body-vehicle/garageName :car-sim-soft-body-vehicle/lightingMode :car-sim-soft-body-vehicle/spawnPointCount :car-sim-soft-body-vehicle/ambientLightIntensity :car-sim-soft-body-vehicle/isActive :car-sim-soft-body-vehicle/activatedAt])
+    (:invariant "GarageConfig.lightingMode must be exactly one of 'day' or 'night' and isActive must be true for the garage to participate in a SceneComposit")
+    (:meaning "State constraint on garage lighting mode"))
 
   (class :car-sim-soft-body-vehicle/GroundMap
     (:extends [:kotoba/Resource])
-    (:implements [:car-sim-soft-body-vehicle/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :car-sim-soft-body-vehicle/entityId)
-    (:required [:car-sim-soft-body-vehicle/entityId :car-sim-soft-body-vehicle/mapName :car-sim-soft-body-vehicle/surfaceFriction :car-sim-soft-body-vehicle/terrainComplexity :car-sim-soft-body-vehicle/hasElevationData :car-sim-soft-body-vehicle/lastUpdated])
-    (:invariant "Every GarageConfig must define at least one availableVehicle link to a VehicleAssembly; spawnPointCount must be greater than or equal to the")
-    (:meaning "Domain invariant for garage configuration completeness"))
+    (:required [:car-sim-soft-body-vehicle/entityId :car-sim-soft-body-vehicle/terrainName :car-sim-soft-body-vehicle/elevationOffsetMeters :car-sim-soft-body-vehicle/surfaceFriction :car-sim-soft-body-vehicle/isElevationToggled :car-sim-soft-body-vehicle/tileResolution :car-sim-soft-body-vehicle/lastModifiedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Terrain configuration defining ground elevation, surface properties, and collision geometry."))
 
   (class :car-sim-soft-body-vehicle/SceneComposition
     (:extends [:kotoba/Resource])
-    (:implements [:car-sim-soft-body-vehicle/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :car-sim-soft-body-vehicle/entityId)
-    (:required [:car-sim-soft-body-vehicle/entityId :car-sim-soft-body-vehicle/sceneName :car-sim-soft-body-vehicle/activeVehicleCount :car-sim-soft-body-vehicle/physicsTickRateHz :car-sim-soft-body-vehicle/isPortable :car-sim-soft-body-vehicle/createdTimestamp])
+    (:required [:car-sim-soft-body-vehicle/entityId :car-sim-soft-body-vehicle/sceneName :car-sim-soft-body-vehicle/vehicleCount :car-sim-soft-body-vehicle/simulationTickRateHz :car-sim-soft-body-vehicle/isRunning :car-sim-soft-body-vehicle/composedAt])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A top-level scene assembly that composes vehicles, ground maps, and garage configurations into a runnable simulation."))
+    (:meaning "A composed scene linking vehicles, garage, and ground into a runnable simulation state."))
 
   (relation :car-sim-soft-body-vehicle/vehicleContainsMassNode
     (:from :car-sim-soft-body-vehicle/VehicleAssembly)
     (:to :car-sim-soft-body-vehicle/MassNode)
     (:foreign-key :car-sim-soft-body-vehicle/entityId))
 
-  (relation :car-sim-soft-body-vehicle/vehicleContainsBeam
-    (:from :car-sim-soft-body-vehicle/VehicleAssembly)
+  (relation :car-sim-soft-body-vehicle/massNodeConnectedByBeam
+    (:from :car-sim-soft-body-vehicle/MassNode)
     (:to :car-sim-soft-body-vehicle/BeamConnection)
     (:foreign-key :car-sim-soft-body-vehicle/entityId))
 
-  (relation :car-sim-soft-body-vehicle/sceneReferencesGarage
+  (relation :car-sim-soft-body-vehicle/sceneIncludesVehicle
+    (:from :car-sim-soft-body-vehicle/SceneComposition)
+    (:to :car-sim-soft-body-vehicle/VehicleAssembly)
+    (:foreign-key :car-sim-soft-body-vehicle/entityId))
+
+  (relation :car-sim-soft-body-vehicle/sceneUsesGarage
     (:from :car-sim-soft-body-vehicle/SceneComposition)
     (:to :car-sim-soft-body-vehicle/GarageConfig)
     (:foreign-key :car-sim-soft-body-vehicle/entityId))
 
-  (relation :car-sim-soft-body-vehicle/sceneReferencesGroundMap
+  (relation :car-sim-soft-body-vehicle/sceneUsesGroundMap
     (:from :car-sim-soft-body-vehicle/SceneComposition)
     (:to :car-sim-soft-body-vehicle/GroundMap)
     (:foreign-key :car-sim-soft-body-vehicle/entityId))
 
-  (relation :car-sim-soft-body-vehicle/garageDefinesVehicleSet
-    (:from :car-sim-soft-body-vehicle/GarageConfig)
-    (:to :car-sim-soft-body-vehicle/VehicleAssembly)
-    (:foreign-key :car-sim-soft-body-vehicle/entityId))
+  (cross-relation :car-sim-soft-body-vehicle/carSimSoftBodyVehicleToRepositoryAnchor
+    (:from :car-sim-soft-body-vehicle/VehicleAssembly)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :car-sim-soft-body-vehicle/repositoryAnchorId))
+
+  (cross-relation :car-sim-soft-body-vehicle/carSimSoftBodyVehicleToCanonicalParent
+    (:from :car-sim-soft-body-vehicle/VehicleAssembly)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :car-sim-soft-body-vehicle/canonicalTargetId))
 
   (action :car-sim-soft-body-vehicle/register-vehicle-assembly
     (:target :car-sim-soft-body-vehicle/VehicleAssembly)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Register a new soft-body vehicle assembly definition into the ontology, specifying mass node count, beam count, and powertrain configuration."))
+    (:meaning "Registers a new soft-body vehicle assembly with mass node count, beam count, and powertrain parameters."))
 
   (action :car-sim-soft-body-vehicle/update-beam-parameters
     (:target :car-sim-soft-body-vehicle/BeamConnection)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Modify stiffness, damping, or rest length parameters on an existing beam connection for physics tuning."))
-
-  (action :car-sim-soft-body-vehicle/compose-new-scene
-    (:target :car-sim-soft-body-vehicle/SceneComposition)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Create a new scene composition by selecting and linking vehicles, ground maps, and garage configurations."))
-
-  (action :car-sim-soft-body-vehicle/toggle-ground-elevation
-    (:target :car-sim-soft-body-vehicle/GroundMap)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Enable or disable elevation data on a ground map to switch between flat and terrain-based simulation."))
+    (:meaning "Updates stiffness, damping ratio, and max force on an existing beam connection."))
 
   (action :car-sim-soft-body-vehicle/activate-garage-day-night
     (:target :car-sim-soft-body-vehicle/GarageConfig)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Enable or disable the day-night cycle on a garage configuration for dynamic lighting changes."))
+    (:meaning "Toggles the garage lighting mode between day and night and marks it as active."))
+
+  (action :car-sim-soft-body-vehicle/toggle-ground-elevation
+    (:target :car-sim-soft-body-vehicle/GroundMap)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Toggles the ground elevation offset on or off for the terrain map."))
+
+  (action :car-sim-soft-body-vehicle/compose-new-scene
+    (:target :car-sim-soft-body-vehicle/SceneComposition)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new scene composition linking vehicles, garage, and ground map into a runnable simulation."))
 
 )

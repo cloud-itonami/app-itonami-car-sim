@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { VehicleAssembly } from './VehicleAssembly.js';
+import type { MassNode } from './MassNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +17,39 @@ import type {
 
 export namespace BeamConnection {
   export type PropertyKeys =
-    | 'beamIndex'
+    | 'beamLabel'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'dampingRatio'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isStructural'
-    | 'restLengthMm'
-    | 'stiffnessNperMm'
+    | 'isBreakable'
+    | 'maxForceN'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'stiffnessNmPerM'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentVehicle: $SingleLinkAccessor<VehicleAssembly>;
+    readonly connectedMassNode: $SingleLinkAccessor<MassNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BeamIndex'
+     *   display name: 'BeamLabel'
      */
-    readonly beamIndex: $PropType['integer'] | undefined;
+    readonly beamLabel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +89,33 @@ export namespace BeamConnection {
     /**
      *   property status: active
      *
-     *   display name: 'IsStructural'
+     *   display name: 'IsBreakable'
      */
-    readonly isStructural: $PropType['boolean'] | undefined;
+    readonly isBreakable: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RestLengthMm'
+     *   display name: 'MaxForceN'
      */
-    readonly restLengthMm: $PropType['double'] | undefined;
+    readonly maxForceN: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StiffnessNperMm'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly stiffnessNperMm: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StiffnessNmPerM'
+     */
+    readonly stiffnessNmPerM: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface BeamConnection extends $ObjectTypeDefinition {
     strictProps: BeamConnection.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BeamConnection';
-    description: 'A structural beam linking two mass nodes, defining stiffness, damping, and rest length for the soft-body solver.';
+    description: 'A structural beam linking two mass nodes, defining stiffness and damping properties.';
     displayName: 'Beam Connection';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface BeamConnection extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentVehicle: $ObjectMetadata.Link<VehicleAssembly, false>;
+      connectedMassNode: $ObjectMetadata.Link<MassNode, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +182,15 @@ export interface BeamConnection extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BeamIndex'
+       *   display name: 'BeamLabel'
        */
-      beamIndex: $PropertyDef<'integer', 'nullable', 'single'>;
+      beamLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +230,33 @@ export interface BeamConnection extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsStructural'
+       *   display name: 'IsBreakable'
        */
-      isStructural: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isBreakable: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RestLengthMm'
+       *   display name: 'MaxForceN'
        */
-      restLengthMm: $PropertyDef<'double', 'nullable', 'single'>;
+      maxForceN: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StiffnessNperMm'
+       *   display name: 'OntologyVerificationState'
        */
-      stiffnessNperMm: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StiffnessNmPerM'
+       */
+      stiffnessNmPerM: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SceneComposition } from './SceneComposition.js';
-import type { VehicleAssembly } from './VehicleAssembly.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,30 +17,46 @@ import type {
 
 export namespace GarageConfig {
   export type PropertyKeys =
+    | 'activatedAt'
     | 'ambientLightIntensity'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'garageName'
     | 'governanceStatus'
-    | 'hasDayNightCycle'
+    | 'isActive'
+    | 'lightingMode'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'spawnPointCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly availableVehicles: VehicleAssembly.ObjectSet;
-    readonly parentScene: $SingleLinkAccessor<SceneComposition>;
+    readonly parentSceneComposition: $SingleLinkAccessor<SceneComposition>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'ActivatedAt'
+     */
+    readonly activatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'AmbientLightIntensity'
      */
     readonly ambientLightIntensity: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,9 +96,27 @@ export namespace GarageConfig {
     /**
      *   property status: active
      *
-     *   display name: 'HasDayNightCycle'
+     *   display name: 'IsActive'
      */
-    readonly hasDayNightCycle: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LightingMode'
+     */
+    readonly lightingMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +165,7 @@ export interface GarageConfig extends $ObjectTypeDefinition {
     strictProps: GarageConfig.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GarageConfig';
-    description: 'A garage scene configuration defining vehicle spawn points, environment lighting, and available vehicle set, ported from kami-vehicle-scene.';
+    description: 'EDN-based garage configuration defining day/night lighting, vehicle spawn points, and garage layout.';
     displayName: 'Garage Configuration';
     icon: {
       type: 'blueprint';
@@ -141,14 +174,13 @@ export interface GarageConfig extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      availableVehicles: $ObjectMetadata.Link<VehicleAssembly, true>;
-      parentScene: $ObjectMetadata.Link<SceneComposition, false>;
+      parentSceneComposition: $ObjectMetadata.Link<SceneComposition, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,9 +189,21 @@ export interface GarageConfig extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ActivatedAt'
+       */
+      activatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'AmbientLightIntensity'
        */
       ambientLightIntensity: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,9 +243,27 @@ export interface GarageConfig extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HasDayNightCycle'
+       *   display name: 'IsActive'
        */
-      hasDayNightCycle: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LightingMode'
+       */
+      lightingMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

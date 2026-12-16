@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-car-sim under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,22 +128,25 @@ export const objVehicleAssembly = defineObject({
   apiName: "VehicleAssembly",
   displayName: "Vehicle Assembly",
   pluralDisplayName: "Vehicle Assemblys",
-  description: "A soft-body vehicle definition containing mass nodes, beams, and powertrain configuration, ported from kami-vehicle.",
+  description: "A complete soft-body vehicle definition containing mass nodes, beams, and powertrain parameters, ported from kami-vehicle.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    vehicleName: str(),
+    assemblyName: str(),
     massNodeCount: int(),
     beamCount: int(),
     totalMassKg: dbl(),
-    hasPowertrain: bool(),
-    lastModified: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    enginePowerKw: dbl(),
+    topSpeedKph: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,22 +156,24 @@ export const objMassNode = defineObject({
   apiName: "MassNode",
   displayName: "Mass Node",
   pluralDisplayName: "Mass Nodes",
-  description: "A single point mass within the soft-body vehicle structure, representing a physical component or subassembly.",
+  description: "A single point mass within a soft-body vehicle, representing a structural or body component.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    nodeIndex: int(),
+    nodeName: str(),
     massKg: dbl(),
-    positionX: dbl(),
-    positionY: dbl(),
-    positionZ: dbl(),
-    isTireNode: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    radiusMeters: dbl(),
+    isWheel: bool(),
+    tireFrictionCoefficient: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -134,21 +183,24 @@ export const objBeamConnection = defineObject({
   apiName: "BeamConnection",
   displayName: "Beam Connection",
   pluralDisplayName: "Beam Connections",
-  description: "A structural beam linking two mass nodes, defining stiffness, damping, and rest length for the soft-body solver.",
+  description: "A structural beam linking two mass nodes, defining stiffness and damping properties.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    beamIndex: int(),
-    restLengthMm: dbl(),
-    stiffnessNperMm: dbl(),
+    beamLabel: str(),
+    stiffnessNmPerM: dbl(),
     dampingRatio: dbl(),
-    isStructural: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    maxForceN: dbl(),
+    isBreakable: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -158,20 +210,25 @@ export const objGarageConfig = defineObject({
   apiName: "GarageConfig",
   displayName: "Garage Configuration",
   pluralDisplayName: "Garage Configurations",
-  description: "A garage scene configuration defining vehicle spawn points, environment lighting, and available vehicle set, ported from kami-vehicle-scene.",
+  description: "EDN-based garage configuration defining day/night lighting, vehicle spawn points, and garage layout.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     garageName: str(),
+    lightingMode: str(),
     spawnPointCount: int(),
     ambientLightIntensity: dbl(),
-    hasDayNightCycle: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isActive: bool(),
+    activatedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -181,21 +238,25 @@ export const objGroundMap = defineObject({
   apiName: "GroundMap",
   displayName: "Ground Map",
   pluralDisplayName: "Ground Maps",
-  description: "A terrain or ground surface definition for the simulation environment, including collision geometry and surface properties.",
+  description: "Terrain configuration defining ground elevation, surface properties, and collision geometry.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    mapName: str(),
+    terrainName: str(),
+    elevationOffsetMeters: dbl(),
     surfaceFriction: dbl(),
-    terrainComplexity: int(),
-    hasElevationData: bool(),
-    lastUpdated: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isElevationToggled: bool(),
+    tileResolution: int(),
+    lastModifiedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -205,21 +266,24 @@ export const objSceneComposition = defineObject({
   apiName: "SceneComposition",
   displayName: "Scene Composition",
   pluralDisplayName: "Scene Compositions",
-  description: "A top-level scene assembly that composes vehicles, ground maps, and garage configurations into a runnable simulation.",
+  description: "A composed scene linking vehicles, garage, and ground into a runnable simulation state.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     sceneName: str(),
-    activeVehicleCount: int(),
-    physicsTickRateHz: int(),
-    isPortable: bool(),
-    createdTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    vehicleCount: int(),
+    simulationTickRateHz: int(),
+    isRunning: bool(),
+    composedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -239,116 +303,162 @@ export const linkVehicleContainsMassNode = defineLink({
   toMany: {
     object: objMassNode,
     metadata: {
-      apiName: "parentVehicle",
-      displayName: "parentVehicle",
-      pluralDisplayName: "parentVehicle",
+      apiName: "parentVehicleAssembly",
+      displayName: "parentVehicleAssembly",
+      pluralDisplayName: "parentVehicleAssembly",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkVehicleContainsBeam = defineLink({
-  apiName: "vehicleContainsBeam",
+export const linkMassNodeConnectedByBeam = defineLink({
+  apiName: "massNodeConnectedByBeam",
   one: {
-    object: objVehicleAssembly,
+    object: objMassNode,
     metadata: {
-      apiName: "beams",
-      displayName: "beams",
-      pluralDisplayName: "beams",
+      apiName: "beamConnections",
+      displayName: "beamConnections",
+      pluralDisplayName: "beamConnections",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objBeamConnection,
     metadata: {
-      apiName: "parentVehicle",
-      displayName: "parentVehicle",
-      pluralDisplayName: "parentVehicle",
+      apiName: "connectedMassNode",
+      displayName: "connectedMassNode",
+      pluralDisplayName: "connectedMassNode",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSceneReferencesGarage = defineLink({
-  apiName: "sceneReferencesGarage",
+export const linkSceneIncludesVehicle = defineLink({
+  apiName: "sceneIncludesVehicle",
   one: {
     object: objSceneComposition,
     metadata: {
-      apiName: "garages",
-      displayName: "garages",
-      pluralDisplayName: "garages",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objGarageConfig,
-    metadata: {
-      apiName: "parentScene",
-      displayName: "parentScene",
-      pluralDisplayName: "parentScene",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkSceneReferencesGroundMap = defineLink({
-  apiName: "sceneReferencesGroundMap",
-  one: {
-    object: objSceneComposition,
-    metadata: {
-      apiName: "groundMaps",
-      displayName: "groundMaps",
-      pluralDisplayName: "groundMaps",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objGroundMap,
-    metadata: {
-      apiName: "parentScene",
-      displayName: "parentScene",
-      pluralDisplayName: "parentScene",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkGarageDefinesVehicleSet = defineLink({
-  apiName: "garageDefinesVehicleSet",
-  one: {
-    object: objGarageConfig,
-    metadata: {
-      apiName: "availableVehicles",
-      displayName: "availableVehicles",
-      pluralDisplayName: "availableVehicles",
+      apiName: "includedVehicles",
+      displayName: "includedVehicles",
+      pluralDisplayName: "includedVehicles",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objVehicleAssembly,
     metadata: {
-      apiName: "definingGarage",
-      displayName: "definingGarage",
-      pluralDisplayName: "definingGarage",
+      apiName: "parentSceneComposition",
+      displayName: "parentSceneComposition",
+      pluralDisplayName: "parentSceneComposition",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkSceneUsesGarage = defineLink({
+  apiName: "sceneUsesGarage",
+  one: {
+    object: objSceneComposition,
+    metadata: {
+      apiName: "usedGarages",
+      displayName: "usedGarages",
+      pluralDisplayName: "usedGarages",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objGarageConfig,
+    metadata: {
+      apiName: "parentSceneComposition",
+      displayName: "parentSceneComposition",
+      pluralDisplayName: "parentSceneComposition",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkSceneUsesGroundMap = defineLink({
+  apiName: "sceneUsesGroundMap",
+  one: {
+    object: objSceneComposition,
+    metadata: {
+      apiName: "usedGroundMaps",
+      displayName: "usedGroundMaps",
+      pluralDisplayName: "usedGroundMaps",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objGroundMap,
+    metadata: {
+      apiName: "parentSceneComposition",
+      displayName: "parentSceneComposition",
+      pluralDisplayName: "parentSceneComposition",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "carSimSoftBodyVehicleToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "carSimSoftBodyVehicleGovernedRecords",
+      displayName: "carSimSoftBodyVehicleGovernedRecords",
+      pluralDisplayName: "carSimSoftBodyVehicleGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objVehicleAssembly,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "carSimSoftBodyVehicleToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "carSimSoftBodyVehicleDomainItems",
+      displayName: "carSimSoftBodyVehicleDomainItems",
+      pluralDisplayName: "carSimSoftBodyVehicleDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objVehicleAssembly,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionRegisterVehicleAssembly = defineCreateObjectAction({
   objectType: objVehicleAssembly,
   apiName: "register-vehicle-assembly",
   displayName: "Register Vehicle Assembly",
-  description: "Register a new soft-body vehicle assembly definition into the ontology, specifying mass node count, beam count, and powertrain configuration.",
+  description: "Registers a new soft-body vehicle assembly with mass node count, beam count, and powertrain parameters.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    vehicleName: reqStr(),
+    assemblyName: reqStr(),
     massNodeCount: reqInt(),
     beamCount: reqInt(),
     egressPermitted: reqBool(),
@@ -363,13 +473,13 @@ export const actionUpdateBeamParameters = defineCreateObjectAction({
   objectType: objBeamConnection,
   apiName: "update-beam-parameters",
   displayName: "Update Beam Parameters",
-  description: "Modify stiffness, damping, or rest length parameters on an existing beam connection for physics tuning.",
+  description: "Updates stiffness, damping ratio, and max force on an existing beam connection.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    beamIndex: reqInt(),
-    restLengthMm: reqDbl(),
-    stiffnessNperMm: reqDbl(),
+    beamLabel: reqStr(),
+    stiffnessNmPerM: reqDbl(),
+    dampingRatio: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -378,17 +488,17 @@ export const actionUpdateBeamParameters = defineCreateObjectAction({
   },
 });
 
-export const actionComposeNewScene = defineCreateObjectAction({
-  objectType: objSceneComposition,
-  apiName: "compose-new-scene",
-  displayName: "Compose New Scene",
-  description: "Create a new scene composition by selecting and linking vehicles, ground maps, and garage configurations.",
+export const actionActivateGarageDayNight = defineCreateObjectAction({
+  objectType: objGarageConfig,
+  apiName: "activate-garage-day-night",
+  displayName: "Activate Garage Day/Night",
+  description: "Toggles the garage lighting mode between day and night and marks it as active.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    sceneName: reqStr(),
-    activeVehicleCount: reqInt(),
-    physicsTickRateHz: reqInt(),
+    garageName: reqStr(),
+    lightingMode: reqStr(),
+    spawnPointCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -401,13 +511,13 @@ export const actionToggleGroundElevation = defineCreateObjectAction({
   objectType: objGroundMap,
   apiName: "toggle-ground-elevation",
   displayName: "Toggle Ground Elevation",
-  description: "Enable or disable elevation data on a ground map to switch between flat and terrain-based simulation.",
+  description: "Toggles the ground elevation offset on or off for the terrain map.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    mapName: reqStr(),
+    terrainName: reqStr(),
+    elevationOffsetMeters: reqDbl(),
     surfaceFriction: reqDbl(),
-    terrainComplexity: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -416,17 +526,17 @@ export const actionToggleGroundElevation = defineCreateObjectAction({
   },
 });
 
-export const actionActivateGarageDayNight = defineCreateObjectAction({
-  objectType: objGarageConfig,
-  apiName: "activate-garage-day-night",
-  displayName: "Activate Garage Day-Night Cycle",
-  description: "Enable or disable the day-night cycle on a garage configuration for dynamic lighting changes.",
+export const actionComposeNewScene = defineCreateObjectAction({
+  objectType: objSceneComposition,
+  apiName: "compose-new-scene",
+  displayName: "Compose New Scene",
+  description: "Creates a new scene composition linking vehicles, garage, and ground map into a runnable simulation.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    garageName: reqStr(),
-    spawnPointCount: reqInt(),
-    ambientLightIntensity: reqDbl(),
+    sceneName: reqStr(),
+    vehicleCount: reqInt(),
+    simulationTickRateHz: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
