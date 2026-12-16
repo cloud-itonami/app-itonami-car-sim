@@ -11,11 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerVehicleAssembly {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    assemblyName: {
+      displayName: 'AssemblyName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     beamCount: {
       displayName: 'BeamCount';
       multiplicity: false;
       nullable: false;
       type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -28,6 +40,12 @@ export namespace registerVehicleAssembly {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    enginePowerKw: {
+      displayName: 'EnginePowerKw';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     entityId: {
       displayName: 'EntityId';
@@ -47,23 +65,29 @@ export namespace registerVehicleAssembly {
       nullable: false;
       type: 'string';
     };
-    hasPowertrain: {
-      displayName: 'HasPowertrain';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    lastModified: {
-      displayName: 'LastModified';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     massNodeCount: {
       displayName: 'MassNodeCount';
       multiplicity: false;
       nullable: false;
       type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    topSpeedKph: {
+      displayName: 'TopSpeedKph';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     totalMassKg: {
       displayName: 'TotalMassKg';
@@ -83,23 +107,23 @@ export namespace registerVehicleAssembly {
       nullable: false;
       type: 'string';
     };
-    vehicleName: {
-      displayName: 'VehicleName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
   };
 
   /**
-   * Register a new soft-body vehicle assembly definition into the ontology, specifying mass node count, beam count, and powertrain configuration.
+   * Registers a new soft-body vehicle assembly with mass node count, beam count, and powertrain parameters.
    */
   export interface Params {
+    readonly assemblyName: ActionParam.PrimitiveType<'string'>;
+
     readonly beamCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly enginePowerKw?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -107,25 +131,25 @@ export namespace registerVehicleAssembly {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hasPowertrain?: ActionParam.PrimitiveType<'boolean'> | null;
-
-    readonly lastModified?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly massNodeCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly topSpeedKph?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly totalMassKg?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly vehicleName: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new soft-body vehicle assembly definition into the ontology, specifying mass node count, beam count, and powertrain configuration.
+     * Registers a new soft-body vehicle assembly with mass node count, beam count, and powertrain parameters.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerVehicleAssembly.Params,
@@ -140,30 +164,33 @@ export namespace registerVehicleAssembly {
 }
 
 /**
- * Register a new soft-body vehicle assembly definition into the ontology, specifying mass node count, beam count, and powertrain configuration.
+ * Registers a new soft-body vehicle assembly with mass node count, beam count, and powertrain parameters.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} assemblyName
  * @param {ActionParam.PrimitiveType<"integer">} beamCount
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"double">} [enginePowerKw]
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [hasPowertrain]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastModified]
  * @param {ActionParam.PrimitiveType<"integer">} massNodeCount
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} [topSpeedKph]
  * @param {ActionParam.PrimitiveType<"double">} [totalMassKg]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} vehicleName
  */
 export interface registerVehicleAssembly extends ActionDefinition<registerVehicleAssembly.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerVehicleAssembly';
-    description: 'Register a new soft-body vehicle assembly definition into the ontology, specifying mass node count, beam count, and powertrain configuration.';
+    description: 'Registers a new soft-body vehicle assembly with mass node count, beam count, and powertrain parameters.';
     displayName: 'Register Vehicle Assembly';
     modifiedEntities: {
       VehicleAssembly: {

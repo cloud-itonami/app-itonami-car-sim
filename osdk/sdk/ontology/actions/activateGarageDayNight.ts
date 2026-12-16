@@ -11,11 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace activateGarageDayNight {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    activatedAt: {
+      displayName: 'ActivatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     ambientLightIntensity: {
       displayName: 'AmbientLightIntensity';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'double';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,11 +65,29 @@ export namespace activateGarageDayNight {
       nullable: false;
       type: 'string';
     };
-    hasDayNightCycle: {
-      displayName: 'HasDayNightCycle';
+    isActive: {
+      displayName: 'IsActive';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    lightingMode: {
+      displayName: 'LightingMode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     spawnPointCount: {
       displayName: 'SpawnPointCount';
@@ -80,10 +110,14 @@ export namespace activateGarageDayNight {
   };
 
   /**
-   * Enable or disable the day-night cycle on a garage configuration for dynamic lighting changes.
+   * Toggles the garage lighting mode between day and night and marks it as active.
    */
   export interface Params {
-    readonly ambientLightIntensity: ActionParam.PrimitiveType<'double'>;
+    readonly activatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ambientLightIntensity?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -97,7 +131,13 @@ export namespace activateGarageDayNight {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hasDayNightCycle?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly lightingMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly spawnPointCount: ActionParam.PrimitiveType<'integer'>;
 
@@ -109,7 +149,7 @@ export namespace activateGarageDayNight {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Enable or disable the day-night cycle on a garage configuration for dynamic lighting changes.
+     * Toggles the garage lighting mode between day and night and marks it as active.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: activateGarageDayNight.Params,
@@ -124,20 +164,25 @@ export namespace activateGarageDayNight {
 }
 
 /**
- * Enable or disable the day-night cycle on a garage configuration for dynamic lighting changes.
+ * Toggles the garage lighting mode between day and night and marks it as active.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} ambientLightIntensity
+ * @param {ActionParam.PrimitiveType<"timestamp">} [activatedAt]
+ * @param {ActionParam.PrimitiveType<"double">} [ambientLightIntensity]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} garageName
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [hasDayNightCycle]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"string">} lightingMode
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} spawnPointCount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,8 +190,8 @@ export namespace activateGarageDayNight {
 export interface activateGarageDayNight extends ActionDefinition<activateGarageDayNight.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'activateGarageDayNight';
-    description: 'Enable or disable the day-night cycle on a garage configuration for dynamic lighting changes.';
-    displayName: 'Activate Garage Day-Night Cycle';
+    description: 'Toggles the garage lighting mode between day and night and marks it as active.';
+    displayName: 'Activate Garage Day/Night';
     modifiedEntities: {
       GarageConfig: {
         created: true;

@@ -2,8 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { MassNode } from './MassNode.js';
-import type { BeamConnection } from './BeamConnection.js';
-import type { GarageConfig } from './GarageConfig.js';
+import type { SceneComposition } from './SceneComposition.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,33 +20,49 @@ import type {
 
 export namespace VehicleAssembly {
   export type PropertyKeys =
+    | 'assemblyName'
     | 'beamCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'enginePowerKw'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hasPowertrain'
-    | 'lastModified'
     | 'massNodeCount'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'topSpeedKph'
     | 'totalMassKg'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'vehicleName';
+    | 'validationDigest';
 
   export interface Links {
-    readonly beams: BeamConnection.ObjectSet;
-    readonly definingGarage: $SingleLinkAccessor<GarageConfig>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly massNodes: MassNode.ObjectSet;
+    readonly parentSceneComposition: $SingleLinkAccessor<SceneComposition>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'AssemblyName'
+     */
+    readonly assemblyName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'BeamCount'
      */
     readonly beamCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,6 +75,12 @@ export namespace VehicleAssembly {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EnginePowerKw'
+     */
+    readonly enginePowerKw: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -79,21 +102,27 @@ export namespace VehicleAssembly {
     /**
      *   property status: active
      *
-     *   display name: 'HasPowertrain'
-     */
-    readonly hasPowertrain: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'LastModified'
-     */
-    readonly lastModified: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'MassNodeCount'
      */
     readonly massNodeCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TopSpeedKph'
+     */
+    readonly topSpeedKph: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -112,12 +141,6 @@ export namespace VehicleAssembly {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VehicleName'
-     */
-    readonly vehicleName: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -148,7 +171,7 @@ export interface VehicleAssembly extends $ObjectTypeDefinition {
     strictProps: VehicleAssembly.StrictProps;
     requiredProps: 'entityId';
     apiName: 'VehicleAssembly';
-    description: 'A soft-body vehicle definition containing mass nodes, beams, and powertrain configuration, ported from kami-vehicle.';
+    description: 'A complete soft-body vehicle definition containing mass nodes, beams, and powertrain parameters, ported from kami-vehicle.';
     displayName: 'Vehicle Assembly';
     icon: {
       type: 'blueprint';
@@ -157,15 +180,16 @@ export interface VehicleAssembly extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      beams: $ObjectMetadata.Link<BeamConnection, true>;
-      definingGarage: $ObjectMetadata.Link<GarageConfig, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       massNodes: $ObjectMetadata.Link<MassNode, true>;
+      parentSceneComposition: $ObjectMetadata.Link<SceneComposition, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -174,9 +198,21 @@ export interface VehicleAssembly extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'AssemblyName'
+       */
+      assemblyName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'BeamCount'
        */
       beamCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,6 +225,12 @@ export interface VehicleAssembly extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EnginePowerKw'
+       */
+      enginePowerKw: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,21 +252,27 @@ export interface VehicleAssembly extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HasPowertrain'
-       */
-      hasPowertrain: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'LastModified'
-       */
-      lastModified: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'MassNodeCount'
        */
       massNodeCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TopSpeedKph'
+       */
+      topSpeedKph: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,12 +291,6 @@ export interface VehicleAssembly extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VehicleName'
-       */
-      vehicleName: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.VehicleAssembly';
     status: 'ACTIVE';

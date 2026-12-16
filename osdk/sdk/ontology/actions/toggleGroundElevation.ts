@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace toggleGroundElevation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,6 +28,12 @@ export namespace toggleGroundElevation {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    elevationOffsetMeters: {
+      displayName: 'ElevationOffsetMeters';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     entityId: {
       displayName: 'EntityId';
@@ -41,22 +53,28 @@ export namespace toggleGroundElevation {
       nullable: false;
       type: 'string';
     };
-    hasElevationData: {
-      displayName: 'HasElevationData';
+    isElevationToggled: {
+      displayName: 'IsElevationToggled';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    lastUpdated: {
-      displayName: 'LastUpdated';
+    lastModifiedAt: {
+      displayName: 'LastModifiedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    mapName: {
-      displayName: 'MapName';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     surfaceFriction: {
@@ -65,10 +83,16 @@ export namespace toggleGroundElevation {
       nullable: false;
       type: 'double';
     };
-    terrainComplexity: {
-      displayName: 'TerrainComplexity';
+    terrainName: {
+      displayName: 'TerrainName';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    tileResolution: {
+      displayName: 'TileResolution';
+      multiplicity: false;
+      nullable: true;
       type: 'integer';
     };
     updatedAt: {
@@ -86,12 +110,16 @@ export namespace toggleGroundElevation {
   };
 
   /**
-   * Enable or disable elevation data on a ground map to switch between flat and terrain-based simulation.
+   * Toggles the ground elevation offset on or off for the terrain map.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly elevationOffsetMeters: ActionParam.PrimitiveType<'double'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -99,15 +127,19 @@ export namespace toggleGroundElevation {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hasElevationData?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isElevationToggled?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastModifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly mapName: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly surfaceFriction: ActionParam.PrimitiveType<'double'>;
 
-    readonly terrainComplexity: ActionParam.PrimitiveType<'integer'>;
+    readonly terrainName: ActionParam.PrimitiveType<'string'>;
+
+    readonly tileResolution?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace toggleGroundElevation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Enable or disable elevation data on a ground map to switch between flat and terrain-based simulation.
+     * Toggles the ground elevation offset on or off for the terrain map.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: toggleGroundElevation.Params,
@@ -132,29 +164,33 @@ export namespace toggleGroundElevation {
 }
 
 /**
- * Enable or disable elevation data on a ground map to switch between flat and terrain-based simulation.
+ * Toggles the ground elevation offset on or off for the terrain map.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"double">} elevationOffsetMeters
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [hasElevationData]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
- * @param {ActionParam.PrimitiveType<"string">} mapName
+ * @param {ActionParam.PrimitiveType<"boolean">} [isElevationToggled]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastModifiedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"double">} surfaceFriction
- * @param {ActionParam.PrimitiveType<"integer">} terrainComplexity
+ * @param {ActionParam.PrimitiveType<"string">} terrainName
+ * @param {ActionParam.PrimitiveType<"integer">} [tileResolution]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface toggleGroundElevation extends ActionDefinition<toggleGroundElevation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'toggleGroundElevation';
-    description: 'Enable or disable elevation data on a ground map to switch between flat and terrain-based simulation.';
+    description: 'Toggles the ground elevation offset on or off for the terrain map.';
     displayName: 'Toggle Ground Elevation';
     modifiedEntities: {
       GroundMap: {

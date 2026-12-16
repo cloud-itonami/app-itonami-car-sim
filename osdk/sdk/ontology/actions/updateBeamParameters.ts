@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace updateBeamParameters {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    beamIndex: {
-      displayName: 'BeamIndex';
+    beamLabel: {
+      displayName: 'BeamLabel';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -26,7 +32,7 @@ export namespace updateBeamParameters {
     dampingRatio: {
       displayName: 'DampingRatio';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'double';
     };
     egressPermitted: {
@@ -53,20 +59,32 @@ export namespace updateBeamParameters {
       nullable: false;
       type: 'string';
     };
-    isStructural: {
-      displayName: 'IsStructural';
+    isBreakable: {
+      displayName: 'IsBreakable';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    restLengthMm: {
-      displayName: 'RestLengthMm';
+    maxForceN: {
+      displayName: 'MaxForceN';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'double';
     };
-    stiffnessNperMm: {
-      displayName: 'StiffnessNperMm';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    stiffnessNmPerM: {
+      displayName: 'StiffnessNmPerM';
       multiplicity: false;
       nullable: false;
       type: 'double';
@@ -86,14 +104,16 @@ export namespace updateBeamParameters {
   };
 
   /**
-   * Modify stiffness, damping, or rest length parameters on an existing beam connection for physics tuning.
+   * Updates stiffness, damping ratio, and max force on an existing beam connection.
    */
   export interface Params {
-    readonly beamIndex: ActionParam.PrimitiveType<'integer'>;
+    readonly beamLabel: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly dampingRatio?: ActionParam.PrimitiveType<'double'> | null;
+    readonly dampingRatio: ActionParam.PrimitiveType<'double'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -103,11 +123,15 @@ export namespace updateBeamParameters {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isStructural?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isBreakable?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly restLengthMm: ActionParam.PrimitiveType<'double'>;
+    readonly maxForceN?: ActionParam.PrimitiveType<'double'> | null;
 
-    readonly stiffnessNperMm: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly stiffnessNmPerM: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace updateBeamParameters {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Modify stiffness, damping, or rest length parameters on an existing beam connection for physics tuning.
+     * Updates stiffness, damping ratio, and max force on an existing beam connection.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: updateBeamParameters.Params,
@@ -132,29 +156,32 @@ export namespace updateBeamParameters {
 }
 
 /**
- * Modify stiffness, damping, or rest length parameters on an existing beam connection for physics tuning.
+ * Updates stiffness, damping ratio, and max force on an existing beam connection.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} beamIndex
+ * @param {ActionParam.PrimitiveType<"string">} beamLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"double">} [dampingRatio]
+ * @param {ActionParam.PrimitiveType<"double">} dampingRatio
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isStructural]
- * @param {ActionParam.PrimitiveType<"double">} restLengthMm
- * @param {ActionParam.PrimitiveType<"double">} stiffnessNperMm
+ * @param {ActionParam.PrimitiveType<"boolean">} [isBreakable]
+ * @param {ActionParam.PrimitiveType<"double">} [maxForceN]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} stiffnessNmPerM
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface updateBeamParameters extends ActionDefinition<updateBeamParameters.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'updateBeamParameters';
-    description: 'Modify stiffness, damping, or rest length parameters on an existing beam connection for physics tuning.';
+    description: 'Updates stiffness, damping ratio, and max force on an existing beam connection.';
     displayName: 'Update Beam Parameters';
     modifiedEntities: {
       BeamConnection: {

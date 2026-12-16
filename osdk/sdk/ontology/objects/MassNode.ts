@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { VehicleAssembly } from './VehicleAssembly.js';
+import type { BeamConnection } from './BeamConnection.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,25 +18,34 @@ import type {
 
 export namespace MassNode {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isTireNode'
+    | 'isWheel'
     | 'massKg'
-    | 'nodeIndex'
-    | 'positionX'
-    | 'positionY'
-    | 'positionZ'
+    | 'nodeName'
+    | 'ontologyVerificationState'
+    | 'radiusMeters'
+    | 'repositoryAnchorId'
+    | 'tireFrictionCoefficient'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentVehicle: $SingleLinkAccessor<VehicleAssembly>;
+    readonly beamConnections: BeamConnection.ObjectSet;
+    readonly parentVehicleAssembly: $SingleLinkAccessor<VehicleAssembly>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,9 +79,9 @@ export namespace MassNode {
     /**
      *   property status: active
      *
-     *   display name: 'IsTireNode'
+     *   display name: 'IsWheel'
      */
-    readonly isTireNode: $PropType['boolean'] | undefined;
+    readonly isWheel: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -81,27 +91,33 @@ export namespace MassNode {
     /**
      *   property status: active
      *
-     *   display name: 'NodeIndex'
+     *   display name: 'NodeName'
      */
-    readonly nodeIndex: $PropType['integer'] | undefined;
+    readonly nodeName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PositionX'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly positionX: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PositionY'
+     *   display name: 'RadiusMeters'
      */
-    readonly positionY: $PropType['double'] | undefined;
+    readonly radiusMeters: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PositionZ'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly positionZ: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TireFrictionCoefficient'
+     */
+    readonly tireFrictionCoefficient: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +160,7 @@ export interface MassNode extends $ObjectTypeDefinition {
     strictProps: MassNode.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MassNode';
-    description: 'A single point mass within the soft-body vehicle structure, representing a physical component or subassembly.';
+    description: 'A single point mass within a soft-body vehicle, representing a structural or body component.';
     displayName: 'Mass Node';
     icon: {
       type: 'blueprint';
@@ -153,18 +169,25 @@ export interface MassNode extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentVehicle: $ObjectMetadata.Link<VehicleAssembly, false>;
+      beamConnections: $ObjectMetadata.Link<BeamConnection, true>;
+      parentVehicleAssembly: $ObjectMetadata.Link<VehicleAssembly, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,9 +221,9 @@ export interface MassNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsTireNode'
+       *   display name: 'IsWheel'
        */
-      isTireNode: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isWheel: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +233,33 @@ export interface MassNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'NodeIndex'
+       *   display name: 'NodeName'
        */
-      nodeIndex: $PropertyDef<'integer', 'nullable', 'single'>;
+      nodeName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PositionX'
+       *   display name: 'OntologyVerificationState'
        */
-      positionX: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PositionY'
+       *   display name: 'RadiusMeters'
        */
-      positionY: $PropertyDef<'double', 'nullable', 'single'>;
+      radiusMeters: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PositionZ'
+       *   display name: 'RepositoryAnchorId'
        */
-      positionZ: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TireFrictionCoefficient'
+       */
+      tireFrictionCoefficient: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

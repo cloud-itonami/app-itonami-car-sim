@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { VehicleAssembly } from './VehicleAssembly.js';
 import type { GarageConfig } from './GarageConfig.js';
 import type { GroundMap } from './GroundMap.js';
 import type {
@@ -18,43 +19,47 @@ import type {
 
 export namespace SceneComposition {
   export type PropertyKeys =
-    | 'activeVehicleCount'
+    | 'canonicalTargetId'
+    | 'composedAt'
     | 'createdAt'
-    | 'createdTimestamp'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPortable'
-    | 'physicsTickRateHz'
+    | 'isRunning'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sceneName'
+    | 'simulationTickRateHz'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'vehicleCount';
 
   export interface Links {
-    readonly garages: GarageConfig.ObjectSet;
-    readonly groundMaps: GroundMap.ObjectSet;
+    readonly includedVehicles: VehicleAssembly.ObjectSet;
+    readonly usedGarages: GarageConfig.ObjectSet;
+    readonly usedGroundMaps: GroundMap.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveVehicleCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeVehicleCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ComposedAt'
+     */
+    readonly composedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CreatedTimestamp'
-     */
-    readonly createdTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +87,33 @@ export namespace SceneComposition {
     /**
      *   property status: active
      *
-     *   display name: 'IsPortable'
+     *   display name: 'IsRunning'
      */
-    readonly isPortable: $PropType['boolean'] | undefined;
+    readonly isRunning: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhysicsTickRateHz'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly physicsTickRateHz: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'SceneName'
      */
     readonly sceneName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SimulationTickRateHz'
+     */
+    readonly simulationTickRateHz: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -109,6 +126,12 @@ export namespace SceneComposition {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VehicleCount'
+     */
+    readonly vehicleCount: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -139,7 +162,7 @@ export interface SceneComposition extends $ObjectTypeDefinition {
     strictProps: SceneComposition.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SceneComposition';
-    description: 'A top-level scene assembly that composes vehicles, ground maps, and garage configurations into a runnable simulation.';
+    description: 'A composed scene linking vehicles, garage, and ground into a runnable simulation state.';
     displayName: 'Scene Composition';
     icon: {
       type: 'blueprint';
@@ -148,14 +171,15 @@ export interface SceneComposition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      garages: $ObjectMetadata.Link<GarageConfig, true>;
-      groundMaps: $ObjectMetadata.Link<GroundMap, true>;
+      includedVehicles: $ObjectMetadata.Link<VehicleAssembly, true>;
+      usedGarages: $ObjectMetadata.Link<GarageConfig, true>;
+      usedGroundMaps: $ObjectMetadata.Link<GroundMap, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,21 +188,21 @@ export interface SceneComposition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveVehicleCount'
+       *   display name: 'CanonicalTargetId'
        */
-      activeVehicleCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ComposedAt'
+       */
+      composedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CreatedTimestamp'
-       */
-      createdTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +230,33 @@ export interface SceneComposition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPortable'
+       *   display name: 'IsRunning'
        */
-      isPortable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isRunning: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhysicsTickRateHz'
+       *   display name: 'OntologyVerificationState'
        */
-      physicsTickRateHz: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'SceneName'
        */
       sceneName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SimulationTickRateHz'
+       */
+      simulationTickRateHz: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,6 +269,12 @@ export interface SceneComposition extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VehicleCount'
+       */
+      vehicleCount: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.SceneComposition';
     status: 'ACTIVE';
